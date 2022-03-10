@@ -447,8 +447,12 @@ See [list.values](#values)
 ### file_upload
 Allows user to upload a file to the server as a parameter.  
 The file is uploaded to the server and stored in a temp folder. Then the file is passed to a script as an absolute path  
+Currently only a single file can be uploaded. If you need to upload multiple files you can work around this by uploading
+an archive (e.g. zip) and unpack the archive in your script.  
+
 `secure` flag has no effect for this type  
 _Default value type_: unsupported  
+
 
 ---  
 
