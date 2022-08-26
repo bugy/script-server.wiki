@@ -20,6 +20,7 @@ Configurable properties:
 * [admin_users](#admin_users)
 * [scheduling](#scheduling)
   * [enabled](#--enabled)
+  * [auto_cleanup](#--auto_cleanup)
 * [parameters](#parameters)
   * [name](#--name)
   * [param](#--param)
@@ -209,6 +210,16 @@ Enables scheduling for a script. So that users would be able to schedule executi
 _Required_: no  
 _Type_: boolean  
 _Default_: false  
+
+### &nbsp;&nbsp;&nbsp;- `auto_cleanup`
+_(v1.18)_  
+Cleans up executions after they are finished, i.e. removes them from UI and don't show them to a user as active.    
+
+_Required_: no  
+_Type_: boolean  
+_Default_: true (except the cases, when `output_files` are configured)  
+
+
 
 ### `parameters`
 List of script parameters. Parameters are shown on the GUI and passed to a script exactly in the same order.
