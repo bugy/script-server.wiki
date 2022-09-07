@@ -38,6 +38,7 @@ Configurable properties:
 
 Parameter types:
 * [text](#text)
+* [multiline_text](#multiline_text)
 * [int](#int)
 * [boolean/no_value](#boolean-no_value)
 * [list](#list)
@@ -354,6 +355,24 @@ _Required_: no
 _Default_: unlimited  
 
 ---  
+
+### multiline_text
+_(v1.18)_  
+Same as `text` type, but allows mutlilines. The value is passed to a script as it is.  
+Also, this parameter takes full width on the UI. So it's better to make `multiline_text` parameters to be the first or the last.  
+If parameter is `secure`, text field on UI will NOT be masked on UI, only on the server side.  
+_Default value type_: string  
+
+Specific _multiline_text_ fields:  
+#### `max_length`
+_(v 1.17)_  
+Max allowed length (in characters) of the text field.  
+
+_Required_: no  
+_Default_: unlimited  
+
+---  
+
 
 ### int
 The same as text, but performs number validation.  
