@@ -21,6 +21,7 @@ Configurable properties:
 * [scheduling](#scheduling)
   * [enabled](#--enabled)
   * [auto_cleanup](#--auto_cleanup)
+* [logging](#logging)
 * [parameters](#parameters)
   * [name](#--name)
   * [param](#--param)
@@ -221,6 +222,9 @@ _Type_: boolean
 _Default_: true (except the cases, when `output_files` are configured)  
 
 
+### &nbsp;&nbsp;&nbsp;- `logging`
+_(v1.18)_  
+Allows to override server [logging configuration](https://github.com/bugy/script-server/wiki/Server-configuration#logging). For syntax please check the linked page.  
 
 ### `parameters`
 List of script parameters. Parameters are shown on the GUI and passed to a script exactly in the same order.
