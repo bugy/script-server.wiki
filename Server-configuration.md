@@ -460,6 +460,7 @@ The following variables can be used (via $varname or ${varname} syntax):
 * AUDIT_NAME - audit name of the user
 * SCRIPT - script name  
 .log suffix is not required and can added automatically  
+_(v 1.18)_  Since this version you can also use parameter values as a template variable. Important!: you should use `${parameter name}` syntax, i.e. always with curly braces.  
 
 _Default_: "${SCRIPT}_${AUDIT_NAME}_${DATE}.log"  
 _Required_: no  
