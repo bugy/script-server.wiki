@@ -34,6 +34,8 @@ Configurable properties:
   * [type](#--type)
   * [secure](#--secure)
   * [env_var](#--env_var)
+  * [ui](#ui)
+    * [width_weight](#--width_weight)
   * \+ additional fields for [different types](#parameter-types)
   
 
@@ -341,6 +343,16 @@ Please note, that all parameters are *additionally* passed as environment variab
 _Required_: no  
 _Type_: string  
 _Default_: "PARAM_{capitalized parameter name with underscores}"  
+
+### &nbsp;&nbsp;&nbsp;- `ui`
+UI configuration section for a script. These options only affect UI representation of parameters and do not affect script execution  
+
+#### &nbsp;&nbsp;&nbsp;- `width_weight`
+Allows to make parameter fields larger by specifying a ratio to other fields. E.g. weight=1 means normal size, weight=2 means double size. Weight should be an integer, if a value is too big, the full width will be used.  
+
+_Required_: no  
+_Type_: int  
+_Default_: 1
 
 ---  
 
