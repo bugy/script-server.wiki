@@ -1,4 +1,5 @@
 Each script should be configured in conf/runners/_conf-name_.json file, where _conf-name_ is a unique name for each script. Each configuration file should contain only one script. Configuration should be a valid JSON file.  
+Since _(v1.18)_ you can use subfolders inside `conf/runners` folder for organizing your configurations. This has no effect on UI and used only as a convenience feature, in case of too many files.  
 
 Also, you can configure scripts using /admin.html page on your server.  
 
@@ -177,16 +178,17 @@ _Default_: terminal
 
 
 ### `include`
-Allows to load configuration from another file.  
+Allows to load configuration from another file(s).  
 Can be useful when multiple scripts are using the same configuration section, then the common part could be extracted to a separate config and then included.  
-Usually included files should be `hidden`
-If a field exist in main and an included configuration, the main configuration takes precedence.
+Since _(v1.18)_ you can define multiple included files as an array.  
+If a field exists in a main and an included configuration, the main configuration takes precedence. In the case of conflicts in multiple included files, the first defined included file takes precedence.  
+Usually included files should be `hidden`.  
 
-Include can be dynamic, depending on parameter values (what user specifies). In this case the `include` path should contain ${parameter_name} templates.  
-At the moment dynamic include affects only parameter configuration section (new parameters can be added on the fly)     
+Include can be dynamic, depending on parameter values (what a user specifies). In this case, the `include` path should contain `${parameter_name}` templates.  
+At the moment dynamic include affects only the parameter configuration section (new parameters can be added on the fly)  
  
 _Required_: no  
-_Type_: string (path)
+_Type_: string (path) Since _(v1.18)_: array 
 
 
 ### `hidden`
