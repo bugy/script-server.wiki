@@ -310,7 +310,7 @@ _Default_: false
 Default value shown to a user  
 Environment variables can be specified with $$ (e.g. `"default": "$$HOME"`)  
 User credentials can be used with the following templates `${auth.username}` (authenticated username) or `${auth.audit_name}` (user info, when auth is disabled).  
-A value can be defined by a script, for details see the [script](#script) section (parameters injection is not supported).  
+A value can be defined by a script, for details see the [script](#script) section (parameters injection is supported starting _v1.18_).  
 
 _Required_: no (for constants yes)  
 _Type_: depends on the parameter type  
