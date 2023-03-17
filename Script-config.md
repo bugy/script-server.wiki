@@ -34,6 +34,8 @@ Configurable properties:
   * [default](#--default)
   * [type](#--type)
   * [secure](#--secure)
+  * [pass_as](#--pass_as)
+  * [stdin_expected_text](#--stdin_expected_text)
   * [env_var](#--env_var)
   * [ui](#ui)
     * [width_weight](#--width_weight)
@@ -335,6 +337,31 @@ _Type_: boolean
 _Default_: false    
 
 
+### &nbsp;&nbsp;&nbsp;- `pass_as`
+_(v 1.18)_  
+Specifies how to pass a parameter to a script, one of the: 
+- `argument`: a parameter is passed to a script as an argument, e.g. `my_script.sh parameter`
+- `env_variable`: a parameter is passed to a script as an environment variable. See [env_var](#--env_var) for details
+- `stdin`: a parameter is sent to stdin (as a user would enter a text during runtime). By default, a parameter is sent on a script start. But can be sent later, by using [stdin_expected_text](#--stdin_expected_text)
+
+By default, every parameter is passed as an `argument` **and** `env_variable` (configuring 2 options manually is not possible).  
+
+_Required_: no  
+_Type_: string  
+_Default_: `argument` and `env_variable`  
+
+
+### &nbsp;&nbsp;&nbsp;- `stdin_expected_text`
+_(v 1.18)_  
+Usable only when [pass_as](#--pass_as): `stdin`.  
+When `stdin_expected_text` is specified, a parameter will be sent only after the expected text was printed by a script. Can be helpful, when a script requests smth like "Enter your username: ".  
+List parameters will be sent as comma-separated-values, e.g. `[1, 3, 7]` list will be passed as `1,3,7`.  
+`no_value` parameters are sent as `true` or `false`.  
+If a script prints the expected text multiple times, only the first occurrence will be considered.  
+
+_Required_: no  
+_Type_: string  
+_Default_: no  
 
 
 ### &nbsp;&nbsp;&nbsp;- `env_var`
