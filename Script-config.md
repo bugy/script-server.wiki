@@ -39,6 +39,9 @@ Configurable properties:
   * [env_var](#--env_var)
   * [ui](#ui)
     * [width_weight](#--width_weight)
+    * [separator_before](#--separator_before)
+      * [type](#--type-1)
+      * [title](#--title)
   * \+ additional fields for [different types](#parameter-types)
   
 
@@ -374,6 +377,7 @@ _Type_: string
 _Default_: "PARAM_{capitalized parameter name with underscores}"  
 
 ### &nbsp;&nbsp;&nbsp;- `ui`
+_(v 1.18)_  
 UI configuration section for a script. These options only affect UI representation of parameters and do not affect script execution  
 
 #### &nbsp;&nbsp;&nbsp;- `width_weight`
@@ -382,6 +386,27 @@ Allows to make parameter fields larger by specifying a ratio to other fields. E.
 _Required_: no  
 _Type_: int  
 _Default_: 1
+
+#### &nbsp;&nbsp;&nbsp;- `separator_before`
+Adds a separator before a parameter on UI.    
+
+##### &nbsp;&nbsp;&nbsp;- `type`
+Separator type can be one of the:
+- `new_line` for starting a parameter on a new line
+- `line` for a solid horizontal line
+
+
+_Required_: yes  
+_Type_: string  
+
+
+
+##### &nbsp;&nbsp;&nbsp;- `title`
+Optional title for a separator. This text will be shown as a header before the parameter. If `type` is `line`, a solid line will be added with the header
+
+_Required_: no  
+_Type_: string  
+
 
 ---  
 
