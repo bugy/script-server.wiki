@@ -487,7 +487,16 @@ _Example1_: `"values": [ "Apple", "Orange", "Banana" ]`
 _Example2_: `"values": { "script": "ls /home/me/projects" }`  
 _Example3_: `"values": { "script": "ls /home/${auth.username}/${param 1}/${param 2} | grep abc ", "shell": true }`  
 
-  
+#### `values_ui_mapping`  
+_(v1.18)_  
+Defines optional mapping between allowed `values` and how these values are displayed on UI. It's always a key-value mapping, where a `key` is a script value, and a `value` is how this value is displayed on UI.  
+This feature can be useful when a script accepts some cryptic values, which are not very clear to users.  
+In case, when `values` are defined by a script, this mapping could still be used, but should define all required combinations in advance.  
+
+_Required_: no  
+_Type_: object (key-value mapping, both key and value should be strings)  
+_Example_: `"values_ui_mapping": { "Apple": "A sweet juicy Apple" }`  
+
 ---  
 
 ### multiselect
@@ -499,7 +508,11 @@ _Default value type_: string
 Specific _multiselect_ fields:
 
 #### `values`  
-See [list.values](#values)      
+See [list.values](#values)  
+
+#### `values_ui_mapping`  
+_(v1.18)_  
+See [list.values_ui_mapping](#values_ui_mapping)  
 
 #### `separator`  
 Defines values separator if they are passed as a single argument (e.g. comma-separated)  
