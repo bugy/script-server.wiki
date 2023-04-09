@@ -490,6 +490,7 @@ _Example3_: `"values": { "script": "ls /home/${auth.username}/${param 1}/${param
 #### `values_ui_mapping`  
 _(v1.18)_  
 Defines optional mapping between allowed `values` and how these values are displayed on UI. It's always a key-value mapping, where a `key` is a script value, and a `value` is how this value is displayed on UI.  
+Important! These mappings are completely optional. If there is no mapping for a value, then this value will be displayed to a user as it is.  
 This feature can be useful when a script accepts some cryptic values, which are not very clear to users.  
 In case, when `values` are defined by a script, this mapping could still be used, but should define all required combinations in advance.  
 
