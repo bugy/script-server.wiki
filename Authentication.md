@@ -104,6 +104,7 @@ Options:
 
 
 ## Keycloak OpenID
+(_since v1.18_)  
 Script server can authenticate users via Keycloak server using OpenID protocol. You should create a new client for Script server: [documentation](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-clients_server_administration_guide).  
 Important configuration notes:
 - valid redirect URL: `script-server-host/login.html`
@@ -120,17 +121,16 @@ Keycloak groups are supported, but groups mapping should be configured via: Keyc
 
 Also, make sure to add `"groups_support": true` to script server auth configuration.  
 
-
 Options:
 * `type` (required) - should be `keycloak_openid`
-* `realm_url` (required) - can be acquired from Keycloak -> Realm Settings -> OpenID Endpoint configuration. From the opened json object, take `issuer` field. Usually has a form: https://host/realms/realm_name
+* `realm_url` (required) - can be acquired from Keycloak -> Realm Settings -> OpenID Endpoint configuration. From the opened json object, take the `issuer` field. Usually has a form: https://host/realms/realm_name
 * `client_id` (required) - acquired Keycloak client id
 * `secret` (required) - acquired Keycloak secret (from client's Credentials tab)
-* `url` - base url of Gitlab instance. Default - https://gitlab.com
+* `url` - base URL of Gitlab instance. Default - https://gitlab.com
 * `auth_info_ttl` - time to live for info user cache. After expiry, Script server will request Keycloak for the updated information (e.g. read new groups). Default: 0 (never check Keycloak again)
 * `state_dump_file` - path to a dump file, where current authentication data is persisted. If not defined, then the data is not persisted between server restarts, thus all the users are logged out on a restart.
-* `session_expire_minutes` - user inactivity time before logged out. Default: 0 (never expires)
-* `group_support` - import user's Keycloak groups. See instructions above on how to enable it in Keycloak. Default: false
+* `session_expire_minutes` - user inactivity time before logging out. Default: 0 (never expires)
+* `group_support` - import user's Keycloak groups. See the instructions above on how to enable it in Keycloak. Default: false
 
 
 ## .htpasswd file
