@@ -22,6 +22,9 @@ Configurable properties:
 * [scheduling](#scheduling)
   * [enabled](#--enabled)
   * [auto_cleanup](#--auto_cleanup)
+* [access](#access)
+  * [shared_access](#--shared_access)
+    * [type](#--type)
 * [logging](#logging)
 * [parameters](#parameters)
   * [name](#--name)
@@ -32,7 +35,7 @@ Configurable properties:
   * [required](#--required)
   * [constant](#--constant)
   * [default](#--default)
-  * [type](#--type)
+  * [type](#--type-1)
   * [secure](#--secure)
   * [pass_as](#--pass_as)
   * [stdin_expected_text](#--stdin_expected_text)
@@ -40,7 +43,7 @@ Configurable properties:
   * [ui](#ui)
     * [width_weight](#--width_weight)
     * [separator_before](#--separator_before)
-      * [type](#--type-1)
+      * [type](#--type-2)
       * [title](#--title)
   * \+ additional fields for [different types](#parameter-types)
   
@@ -230,6 +233,22 @@ _Required_: no
 _Type_: boolean  
 _Default_: true (except the cases, when `output_files` are configured)  
 
+
+### `access`
+_(v1.18)_  
+This option allows fine-tuning of access to this script.  
+
+### &nbsp;&nbsp;&nbsp;- `shared_access`
+
+#### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- `type`
+_(v1.18)_  
+Specifies the type of shared access. Possible values:
+- ALL_USERS: all users can access script executions of others, including logs, history, and stopping
+
+By default, only a user has access to his own script executions. Execution history can be seen by admins too.  
+
+_Required_: no  
+_Type_: string  
 
 ### &nbsp;&nbsp;&nbsp;- `logging`
 _(v1.18)_  
