@@ -467,6 +467,28 @@ Max allowed length (in characters) of the text field.
 _Required_: no  
 _Default_: unlimited  
 
+#### `regex`
+_(v 1.18)_  
+Allows to specify regex validation for the parameter.  
+Important! This is a complex option, i.e. it requires nested options, instead of specifying the regex directly. For example: `"regex": {"pattern": "\\d+", "description": "Should be a number"}`.  
+
+_Required_: no   
+_Type_: object  
+
+##### `pattern`
+_(v 1.18)_  
+Defines regex pattern for validation. Please note, that double slash `\\` is required for escape syntax, e.g. a number pattern is `\\d`.  
+
+_Required_: yes  
+_Type_: string  
+
+##### `description`
+_(v 1.18)_  
+An optional description, which will be shown to a user, when regex is not matching. Even though it's optional, it's highly recommended to always specify it, so that users can better understand what is the reason for an error.  
+
+_Required_: no  
+_Type_: string  
+
 ---  
 
 ### multiline_text
