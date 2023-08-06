@@ -1,4 +1,5 @@
 Each script should be configured in conf/runners/_conf-name_.json file, where _conf-name_ is a unique name for each script. Each configuration file should contain only one script. Configuration should be a valid JSON file.  
+Since _(v1.18)_ you can use YAML files instead of JSON. Configuration options have the same types and nested levels.   
 Since _(v1.18)_ you can use subfolders inside `conf/runners` folder for organizing your configurations. This has no effect on UI and used only as a convenience feature, in case of too many files.  
 
 Also, you can configure scripts using /admin.html page on your server.  
