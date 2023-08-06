@@ -27,6 +27,9 @@ Configurable properties:
   * [shared_access](#--shared_access)
     * [type](#--type)
 * [logging](#logging)
+* [preload_script](#preload_script)
+  * [script](#--script)
+  * [output_format](#--output_format)
 * [parameters](#parameters)
   * [name](#--name)
   * [param](#--param)
@@ -254,6 +257,26 @@ _Type_: string
 ### &nbsp;&nbsp;&nbsp;- `logging`
 _(v1.18)_  
 Allows to override server [logging configuration](https://github.com/bugy/script-server/wiki/Server-configuration#logging). For syntax please check the linked page.  
+
+### `preload_script`
+_(v1.18)_  
+This option allows defining a separate script/command, which will be executed on a script page load and its results will be displayed to a user. This could be helpful to show some information to a user, which will affect the parameters, he will select. Another codename for this feature is a "splash" screen.  
+See #218 for a use case description.  
+
+### &nbsp;&nbsp;&nbsp;- `script`
+_(v1.18)_  
+Defines a path to a script (or command) that should be executed.  
+  
+_Required_: yes  
+_Type_: string  
+
+### &nbsp;&nbsp;&nbsp;- `output_format`
+_(v1.18)_  
+Defines an output format for the preload script. For usage, see [output_format](#output_format).  
+  
+_Required_: no  
+_Type_: string  
+_Default_: terminal  
 
 ### `parameters`
 List of script parameters. Parameters are shown on the GUI and passed to a script exactly in the same order.
