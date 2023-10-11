@@ -6,6 +6,7 @@ Script server can be used behind Reverse proxy. In order to work properly, there
 You can find configuration examples for popular reverse proxies below:  
 * [nginx](#nginx)
 * [Apache](#apache)
+* [Caddy](#caddy)
 
 
 ## Nginx
@@ -52,3 +53,12 @@ Configuration section for VirtualHost:
 </Location>
 ```  
 Change `ScriptServerUrl` if needed.
+
+## Caddy 
+```
+example.com {
+  reverse_proxy 127.0.0.1:5000 {
+    header_up X-Scheme {scheme}
+  }
+}
+```
