@@ -53,6 +53,8 @@ Full list of configurable properties:
 * [logging](#logging)
   * [execution_file](#--execution_file)
   * [execution_date_format](#--execution_date_format)
+* [script_groups](#script_groups)
+  * [group_by_folders](#--group_by_folders)
 * [secret_storage_file](#secret_storage_file)
 * [security](#security)
   * [xsrf_protection](#--xsrf_protection)
@@ -485,8 +487,6 @@ _Default_: temp folder of script-server
 _Required_: no
 _Type: string  
 
-
-
 ## `security`
 Section for security configuration.  
 Script server comes with the most strict security configuration, so it's recommended not to touch this section unless really needed.  
@@ -504,6 +504,22 @@ Options:
 _Type_: string  
 _Required_: no  
 _Default_: token  
+
+
+## `script_groups`
+_(v 1.19)_  
+Allows to configure script groups.  
+
+_Type_: json dict  
+_Required_: no  
+
+### - `group_by_folders`
+_(v 1.19)_  
+Makes scripts to be groupped automatically (see script [group](https://github.com/bugy/script-server/wiki/Script-config#group)) according to sub-directories inside runners folder.  
+
+_Type_: boolean  
+_Required_: no  
+_Default_: true  
 
 ---
 
