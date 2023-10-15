@@ -1,6 +1,6 @@
 Each script should be configured in conf/runners/_conf-name_.json file, where _conf-name_ is a unique name for each script. Each configuration file should contain only one script. Configuration should be a valid JSON file.  
 Since _(v1.18)_ you can use YAML files instead of JSON. Configuration options have the same types and nested levels.   
-Since _(v1.18)_ you can use subfolders inside `conf/runners` folder for organizing your configurations. This has no effect on UI and used only as a convenience feature, in case of too many files.  
+Since _(v1.18)_ you can use subfolders inside `conf/runners` folder for organizing your configurations. Since _(v1.19)_ subfolders define script groups on UI, see [group_by_folders](https://github.com/bugy/script-server/wiki/Server-configuration#--group_by_folders) for more details.  
 
 Also, you can configure scripts using /admin.html page on your server.  
 
@@ -106,9 +106,11 @@ _Default_: script-server directory
 
 ### `group`
 Allows to aggregate multiple scripts under the same collapsible header on the UI. Just specify the same group for those scripts  
+Since _( v1.19)_ If a script config is located inside a subdirectory, then this subdirectory will be define a default group. If you want to overwrite it or remove, specify a group explicitly.    
 
 _Required_: no  
 _Type_: string  
+_Default_: _(since v1.19)_ subdirectory name or null  
 
 ### `allowed_users`
 List of users, who can access the script  
