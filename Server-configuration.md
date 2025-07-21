@@ -20,7 +20,8 @@ Full list of configurable properties:
 * [auth](#auth)
   * [type](#--type)
   * [url](#--url) 
-  * [username_pattern](#--username_pattern) 
+  * [ldap_user_resolver](#--ldap_user_resolver)
+    * [username_pattern](#--username_pattern) 
   * [version](#--version) 
   * [base_dn](#--base_dn) 
   * [client_id](#--client_id) 
@@ -152,7 +153,8 @@ _Default_:  https://gitlab.com (for Gitlab)
 
 
 ### - `username_pattern`
-(LDAP)  
+(LDAP)
+_(<= v1.18, superceded by `ldap_user_resolver`)_    
 Pattern for username, which is sent to the LDAP server, e.g. 
 `uid=$username,ou=people,dc=test,dc=ldap"`. _$username_ is filled with 
 the username, specified by user on login screen  
@@ -176,6 +178,37 @@ _Default_: 3
 _Required_: no  
 _Type_: number  
 
+### - `ldap_user_resolver`  
+(LDAP)  
+_(v1.19)_  
+Allows mapping of script server user to LDAP username. Sometimes LDAP usernames are more complex than necessary for a Script server username. E.g. a user can have a very long dn, but only one part of the dn will be used for script server login.
+
+_Required_: no  
+_Type_: dict  
+
+#### - ``
+Pattern for username, which is sent to the LDAP server, e.g. 
+`uid=$username,ou=people,dc=test,dc=ldap"`. _$username_ is filled with 
+the username, specified by user on login screen  
+This pattern can be useful, when user _unique_ name in LDAP is more 
+verbose than username.  
+
+_Required_: no  
+_Default_: "$username"  
+_Type_: string  
+_Example1_: `"username_pattern": "uid=$username,ou=people,dc=buggy,dc=net"`  
+_Example2_: `"username_pattern": "$username@buggy.net"`  
+_Example3_: `"username_pattern": "buggy\\$username"`  
+
+### - `version`
+(LDAP)  
+LDAP protocol version. Supported versions:
+* 2
+* 3  
+
+_Default_: 3  
+_Required_: no  
+_Type_: number  
 
 ### - `base_dn`
 (LDAP)  
