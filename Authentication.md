@@ -1,6 +1,7 @@
 Authentication can be enabled in Script server via configuration (see [[auth|Server-configuration#auth]] configuration). At the moment the following auth providers are supported:
 * [LDAP](#ldap)
 * [Google OAuth](#google-oauth)  
+* [Azure AD OAuth](#azure-ad-oauth)  
 * [Gitlab OAuth](#gitlab-oauth)  
 * [Keycloak OpenID](#keycloak-openid)
 * [.htpasswd file](#htpasswd-file)  
@@ -85,6 +86,38 @@ User emails are the only information which Script server uses from the Google OA
 
 **allowed_users**  
 Google OAuth doesn't perform any access control itself. So any user with google account would be able to access your instance of Script server. To prevent it, there is a [[configuration property|Server-configuration#--allowed_users]] `allowed_users`, which is required in case of Google OAuth. Simply put the emails of all allowed users there (or you can even put &ast; for any user).  
+
+## Azure AD OAuth
+
+Script server can authenticate users via Azure AD OAuth. `auth_url`, `token_url`, `client_id`, and `secret` properties should be acquired from Azure and configured in the Script server.
+
+### Instructions
+- Log in to [Azure Portal](https://portal.azure.com).
+- Click **Microsoft Entra ID** in the side menu. If you have access to more than one tenant, select your account in the upper right and set your session to the Entra ID tenant you wish to use.
+- Under **Manage** in the side menu, click **App Registrations** > **New Registration**.
+- Enter a descriptive name.
+- Under **Redirect URI**, select the app type **Web**.
+- Add the following redirect URLs:
+  - `<script-server-url>/login.html`
+  - `<script-server-url>`
+- Click **Register**. The app’s Overview page opens.
+- Note the **Application ID**. This is the OAuth client ID (`client_id`).
+- Click **Endpoints** from the top menu.
+  - Note the OAuth 2.0 authorization endpoint (v2) URL (`auth_url`).
+  - Note the OAuth 2.0 token endpoint (v2) URL (`token_url`).
+- Click **Certificates & secrets** in the side menu.
+- Add a new entry under **Client secrets** with the following configuration:
+  - **Description**: Grafana OAuth
+  - **Expires**: Select an expiration period
+- Click **Add** then copy the key value. This is the OAuth client secret (`secret`).
+
+### Options
+* `type` (required) - should be `azure_ad_oauth`
+* `auth_url` (required) - e.g. `https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/authorize`
+* `token_url` (required) - e.g. `https://login.microsoftonline.com/<TENANT_ID>/oauth2/v2.0/token`
+* `client_id` (required) - OAuth client ID
+* `secret` (required) - OAuth client secret  
+
 
 ## Gitlab OAuth
 Script server can authenticate users via Gitlab server, hosted or cloud. How to acquire client_id and secret you can find at https://docs.gitlab.com/ee/integration/oauth_provider.html. Script server requires `read_user` scope or `api` if you want group support.
