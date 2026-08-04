@@ -219,6 +219,7 @@ Please note, that this will cause all the users coming through a proxy to be tru
 
 ## Reverse proxy auth
 If you are using reverse proxy with authentication, you can pass authenticated user to Script server using HTTP header (for example X-Forwarded-User)  
-And then you can enable this particular header in Script server for user identification. To do it, use [access.user_header_name](https://github.com/bugy/script-server/wiki/Server-configuration#--user_header_name) field  
+And then you can enable this particular header in Script server for user identification. To do it, use [access.user_header_name](https://github.com/bugy/script-server/wiki/Server-configuration#--user_header_name) field.  
+**Security note** (_v1.19_): You must set `X-ScriptServer-Proxy-Secret` header on the proxy to some secure value. And put this value into [access.user_header_secret](https://github.com/bugy/script-server/wiki/Server-configuration#--user_header_secret) field. Otherwise any trusted user could try to fabricate `user_header_name` header and use Script server on someone else's behalf.  
 
 Check [ticket #219](https://github.com/bugy/script-server/pull/219) for proxy configuration examples  
