@@ -40,6 +40,7 @@ Full list of configurable properties:
   * [groups](#--groups)
   * [trusted_ips](#--trusted_ips)
   * [user_header_name](#--user_header_name)
+  * [user_header_secret](#--user_header_secret)
 * [alerts](#alerts)
   * [destinations](#--destinations)
     * [type](#----type)
@@ -385,6 +386,17 @@ See [reverse-proxy-auth](https://github.com/bugy/script-server/wiki/Authenticati
 _Type_: string  
 _Required_: no  
 _Example_: `"user_header_name": "X-Forwarded-User"`  
+
+
+### - `user_header_secret`
+_(v1.19)_  
+(works only when auth is disabled and `user_header_name` is defined)  
+Stores some secret value and verifies incoming requests with `user_header_name` against the secret.  
+See [reverse-proxy-auth](https://github.com/bugy/script-server/wiki/Authentication#reverse-proxy-auth) for details
+
+_Type_: string  
+_Required_: no  
+_Example_: `"user_header_secret": "$$PROXY_SECRET"` 
 
 ## `alerts`
 Configuration section for alert notifications in case of script execution failure.  
